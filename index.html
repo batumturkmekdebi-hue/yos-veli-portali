@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'">
+<title>Veli Portalı</title>
+<link rel="stylesheet" href="static/style.css">
+<link rel="stylesheet" href="static/portal.css">
+<link rel="icon" href="static/logo.png">
+</head>
+<body class="portal">
+<header class="ptop"><img src="static/logo.png" alt="" width="34" height="39"><div><b id="okul">Batum Türk Okulu</b><small>Veli bilgilendirme portalı</small></div><button class="btn sm" id="cik" hidden>Çıkış</button></header>
+<main id="view">
+  <form id="giris" class="lockbox" autocomplete="off">
+    <h2>Öğrenci sonuçları</h2>
+    <p class="mute">Okul tarafından verilen okul numarasını ve şifreyi girin.</p>
+    <input type="text" id="no" inputmode="numeric" placeholder="Okul no" autocomplete="off" required>
+    <input type="password" id="sif" placeholder="Şifre (örn. ABCDE-FGHJK)" autocomplete="off" required>
+    <div class="err" id="err"></div>
+    <button class="btn primary" type="submit" id="go">Giriş</button>
+  </form>
+</main>
+<footer class="pfoot" id="alt"></footer>
+<script src="static/charts.js"></script>
+<script src="static/studentview.js"></script>
+<script src="static/portal.js"></script>
+</body>
+</html>
