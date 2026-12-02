@@ -78,14 +78,23 @@ function renderStudent(el, d, o) {
       ${c ? `<h3 style="margin:18px 0 8px">Cevap anahtarı ve cevaplarınız</h3><div class="kcols">${part(0, 40, "Temel Matematik (1-40)")}${part(40, 80, "Sayısal Yetenek (41-80)")}</div>` : ""}
       <p class="mute" style="font-size:11.5px;margin:10px 0 0">Net = doğru − yanlış/4. Bir soruda birden çok şık işaretlenirse yanlış sayılır; iptal edilen sorular herkese doğru sayılır. TR-YÖS puanı bu sınava giren öğrencilere göre hesaplanan bir tahmindir; resmî (ÖSYM) sonuç değildir.</p></div>`;
     box.querySelector("#sv-pdf").onclick = () => {
+      const kt = box.querySelector("#sv-karne");
       document.body.classList.add("karne-print");
       const gizli = [];                                   // karne dışındaki her şeyi yazdırmadan gizle (boş sayfa çıkmasın)
-      for (let n = box.querySelector("#sv-karne"); n && n !== document.body; n = n.parentElement)
+      for (let n = kt; n && n !== document.body; n = n.parentElement)
         for (const k of n.parentElement.children) if (k !== n && !k.classList.contains("karne-hide")) { k.classList.add("karne-hide"); gizli.push(k); }
-      const bit = () => { document.body.classList.remove("karne-print"); gizli.forEach(k => k.classList.remove("karne-hide")); window.removeEventListener("afterprint", bit); };
+      // Tek A4 sayfaya sığdır: yazdırma genişliği ≈ 194 mm (733 px), yükseklik ≈ 281 mm (1062 px); sığana dek küçült
+      const PW = 733, PH = 1040;
+      let z = 1;
+      for (; z > 0.45; z -= 0.03) {
+        kt.style.width = (PW / z) + "px"; kt.style.transform = "scale(" + z + ")";
+        if (kt.scrollHeight * z <= PH) break;
+      }
+      kt.style.height = Math.min(PH, kt.scrollHeight * z) + "px";
+      const bit = () => { document.body.classList.remove("karne-print"); gizli.forEach(k => k.classList.remove("karne-hide")); kt.style.width = kt.style.transform = kt.style.height = ""; window.removeEventListener("afterprint", bit); };
       window.addEventListener("afterprint", bit);
       window.print();
-      setTimeout(bit, 4000);
+      setTimeout(bit, 60000);
     };
   };
   drawCards(); drawDetay(cur);

@@ -9,7 +9,7 @@
   let denemeler = 0;
 
   async function init() {
-    try { site = await (await fetch("site.json", { cache: "no-store" })).json(); $("#okul").textContent = site.okul || "Okul"; }
+    try { site = await (await fetch("site.json", { cache: "no-store" })).json(); if (site.okul) $("#okul").textContent = site.okul; }
     catch (e) { $("#err").textContent = "Portal verisi yüklenemedi."; }
   }
 
@@ -27,7 +27,7 @@
 
   function goster(d) {
     $("#cik").hidden = false;
-    $("#alt").textContent = (d.hazirlayan || "") + "  ·  Son güncelleme: " + d.guncelleme + "  ·  Bu bilgiler okulun yaptığı deneme sınavlarına aittir; resmî (ÖSYM) sonuç değildir ve puanlar tahminidir.";
+    $("#alt").textContent = "Son güncelleme: " + d.guncelleme + "  ·  Bu bilgiler okulun yaptığı deneme sınavlarına aittir; resmî (ÖSYM) sonuç değildir ve puanlar tahminidir.";
     const v = $("#view");
     v.innerHTML = "";
     const el = document.createElement("div");
