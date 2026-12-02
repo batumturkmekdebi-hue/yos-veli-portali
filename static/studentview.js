@@ -12,11 +12,11 @@ function renderStudent(el, d, o) {
   const last = h[h.length - 1], first = h[0];
   const kv = d.konu && d.konu.var;
   el.innerHTML = `<div class="who"><div class="avatar">${esc(initials(oo.ad + " " + oo.soyad))}</div><div style="flex:1"><h1>${esc(oo.ad)} ${esc(oo.soyad)}</h1><span class="mute">Sınıf ${esc(oo.sinif)}${oo.no ? " · No " + esc(oo.no) : ""}${oo.aktif === false ? " · pasif" : ""}</span></div>
-    <div class="row">${o.actions || ""}</div></div>
+    <div class="row">${o.actions || ""}${last && !o.karneBtn ? `<button class="btn primary" type="button" id="sv-gtop">Genel rapor (tüm sınavlar) – PDF</button>` : ""}</div></div>
   ${!last ? `<div class="card empty"><h3>Henüz sınav sonucu yok</h3><p>Bir sınava girip formu okutulduğunda gelişim grafikleri burada görünür.</p></div>` : `
   <section class="sv-sec"><div class="sv-hd"><h2>${h.length} sınav sonucu bulundu</h2><p class="mute">Ayrıntılarını görmek için bir sınav seçin.</p></div><div class="sv-cards" id="sv-cards"></div></section>
   <div id="sv-detay"></div>
-  <div class="sv-hd" style="margin:26px 0 12px"><h2>Gelişim</h2><p class="mute">Tüm sınavların karşılaştırması</p></div>
+  <div class="sv-hd" style="margin:26px 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><div><h2>Gelişim</h2><p class="mute" style="margin:2px 0 0">Tüm sınavların karşılaştırması</p></div><button class="btn primary" type="button" id="sv-gpdf">Gelişim raporunu PDF olarak kaydet / yazdır</button></div>
   <div class="card hero" style="margin-bottom:16px"><div class="top">
     <div><div class="from">Nereden nereye</div><div class="big">${fmt(first.net)} <span class="mute" style="font-size:28px">→</span> ${fmt(last.net)}</div></div>
     <div><div class="from">Değişim</div><div class="big ${cls(last.net - first.net)}" style="font-size:30px">${h.length > 1 ? sign(last.net - first.net) : "-"}</div></div>
@@ -27,8 +27,8 @@ function renderStudent(el, d, o) {
   ${kv ? `<div class="card pad" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h3>Konu analizi</h3><p class="mute" style="margin:2px 0 0">Çubuk öğrencinin başarısı, çizgi okul ortalaması. En zayıf konu en üstte.</p></div>
     <div class="seg" id="sv-seg"><button data-m="son" class="on">Son sınav</button><button data-m="tum">Tüm sınavlar</button></div></div><div id="sv-konu" style="margin-top:12px"></div></div>` : ""}
   <div class="grid g2" style="margin-bottom:16px;align-items:start"><div class="card pad"><h3>Doğru, yanlış, boş</h3><div id="sv-dyb"></div></div><div class="card pad"><h3>Değerlendirme</h3>${d.degerlendirme.map(i => `<div class="ins ${i.tip}"><span class="dot"></span><div><b>${esc(i.baslik)}</b><span>${esc(i.metin)}</span></div></div>`).join("")}</div></div>
-  <div class="grid g-21" style="margin-bottom:16px"><div class="card"><div class="pad" style="padding-bottom:8px"><h3>Sınav geçmişi</h3></div><div class="tw"><table><thead><tr><th>Sınav</th><th>Tarih</th><th class="num">Net</th><th class="num">D/Y/B</th><th class="num">Okul ort.</th><th class="num">Fark</th><th class="num">Genel</th><th class="num">Düzey</th><th class="num">Sınıf</th>${o.karneBtn ? "<th></th>" : ""}</tr></thead><tbody>${h.slice().reverse().map((x, i, a) => { const prev = a[i + 1]; const f = prev ? x.net - prev.net : null; return `<tr><td style="white-space:nowrap">${o.examLink ? `<a href="#/sinav/${x.exam_id}">${esc(x.sinav_ad)}</a>` : esc(x.sinav_ad)}</td><td>${shortDate(x.tarih)}</td><td class="num"><b>${fmt(x.net)}</b></td><td class="num mute">${x.d}/${x.y}/${x.b}</td><td class="num">${x.okul_ort ? fmt(x.okul_ort.net) : "-"}</td><td class="num ${cls(f)}">${f == null ? "-" : sign(f)}</td><td class="num">${x.genel_sira}/${x.genel_n}</td><td class="num">${x.seviye_sira}/${x.seviye_n}</td><td class="num">${x.sinif_sira}/${x.sinif_n}</td>${o.karneBtn ? `<td><button class="btn sm" data-kx="${x.exam_id}">Karne</button></td>` : ""}</tr>`; }).join("")}</tbody></table></div></div>
-  </div>`}`;
+  ${o.karneBtn ? `  <div class="grid g-21" style="margin-bottom:16px"><div class="card"><div class="pad" style="padding-bottom:8px"><h3>Sınav geçmişi</h3></div><div class="tw"><table><thead><tr><th>Sınav</th><th>Tarih</th><th class="num">Net</th><th class="num">D/Y/B</th><th class="num">Okul ort.</th><th class="num">Fark</th><th class="num">Genel</th><th class="num">Düzey</th><th class="num">Sınıf</th>${o.karneBtn ? "<th></th>" : ""}</tr></thead><tbody>${h.slice().reverse().map((x, i, a) => { const prev = a[i + 1]; const f = prev ? x.net - prev.net : null; return `<tr><td style="white-space:nowrap">${o.examLink ? `<a href="#/sinav/${x.exam_id}">${esc(x.sinav_ad)}</a>` : esc(x.sinav_ad)}</td><td>${shortDate(x.tarih)}</td><td class="num"><b>${fmt(x.net)}</b></td><td class="num mute">${x.d}/${x.y}/${x.b}</td><td class="num">${x.okul_ort ? fmt(x.okul_ort.net) : "-"}</td><td class="num ${cls(f)}">${f == null ? "-" : sign(f)}</td><td class="num">${x.genel_sira}/${x.genel_n}</td><td class="num">${x.seviye_sira}/${x.seviye_n}</td><td class="num">${x.sinif_sira}/${x.sinif_n}</td>${o.karneBtn ? `<td><button class="btn sm" data-kx="${x.exam_id}">Karne</button></td>` : ""}</tr>`; }).join("")}</tbody></table></div></div>
+  </div>` : ""}`}`;
   if (!last) { o.onReady && o.onReady(el); return; }
   const labels = h.map(x => x.sinav_ad), tt = i => h[i].sinav_ad + " · " + shortDate(h[i].tarih);
   lineChart(el.querySelector("#sv-hero"), { labels, height: 300, nonneg: true, tipTitle: tt, title: "Net gelişimi", series: [
@@ -62,7 +62,7 @@ function renderStudent(el, d, o) {
     const test = (ad, dd, yy, bb, net, okNet) => `<tr><td><b>${ad}</b></td><td class="num">40</td><td class="num up">${dd}</td><td class="num down">${yy}</td><td class="num">${bb}</td><td class="num"><b>${fmt(net)}</b></td><td class="num mute">${okNet == null ? "-" : fmt(okNet)}</td></tr>`;
     const kons = (d.sinav_konulari && d.sinav_konulari[String(id)]) || [];
     const part = (a, b2, ad) => !c ? "" : `<table class="kt"><thead><tr><th colspan="5">${ad}</th></tr><tr><th>Soru</th><th>Cevabınız</th><th>Doğru</th><th></th><th>Okul %</th></tr></thead><tbody>${Array.from({ length: b2 - a }, (_, k) => { const q = a + k, cv = c.cevaplar[q], an = c.anahtar[q], st = c.durum[q]; return `<tr class="${st}"><td title="${esc(c.konu && c.konu[q] || "")}">${q + 1}</td><td>${cv === "-" || cv === "" ? "–" : cv === "*" ? "çoklu" : cv}</td><td>${an === "X" ? "iptal" : an}</td><td>${an === "X" || st === "D" ? "✓" : st === "Y" ? "✗" : ""}</td><td class="mute">${c.okul_oran ? "%" + c.okul_oran[q] : ""}</td></tr>`; }).join("")}</tbody></table>`;
-    box.innerHTML = `<div class="card pad dt" id="sv-karne">
+    box.innerHTML = `<div class="card pad dt pdoc" id="sv-karne">
       <div class="khead"><div><h2 style="font-size:20px">${esc(x.sinav_ad)}</h2><div class="mute">${shortDate(x.tarih)} · ${esc(oo.ad)} ${esc(oo.soyad)} · Sınıf ${esc(oo.sinif)}${oo.no ? " · No " + esc(oo.no) : ""}</div></div>
         <button class="btn primary noprint" type="button" id="sv-pdf">Bu sınavın karnesini PDF olarak kaydet / yazdır</button></div>
       <div class="dt-top">
@@ -77,26 +77,53 @@ function renderStudent(el, d, o) {
       ${kons.length ? `<h3 style="margin:18px 0 8px">Konulara göre (en zayıf üstte)</h3><div class="tw"><table><thead><tr><th>Konu</th><th>Sorular</th><th class="num">D</th><th class="num">Y</th><th class="num">B</th><th class="num">Başarı</th><th class="num">Okul</th></tr></thead><tbody>${kons.map(t => `<tr><td><b>${esc(t.konu)}</b></td><td class="mute">${(t.sorular || []).join(", ")}</td><td class="num up">${t.d}</td><td class="num down">${t.y}</td><td class="num">${t.b}</td><td class="num"><b>%${fmt(t.yuzde, 0)}</b></td><td class="num mute">${t.okul_yuzde == null ? "-" : "%" + fmt(t.okul_yuzde, 0)}</td></tr>`).join("")}</tbody></table></div>` : ""}
       ${c ? `<h3 style="margin:18px 0 8px">Cevap anahtarı ve cevaplarınız</h3><div class="kcols">${part(0, 40, "Temel Matematik (1-40)")}${part(40, 80, "Sayısal Yetenek (41-80)")}</div>` : ""}
       <p class="mute" style="font-size:11.5px;margin:10px 0 0">Net = doğru − yanlış/4. Bir soruda birden çok şık işaretlenirse yanlış sayılır; iptal edilen sorular herkese doğru sayılır. TR-YÖS puanı bu sınava giren öğrencilere göre hesaplanan bir tahmindir; resmî (ÖSYM) sonuç değildir.</p></div>`;
-    box.querySelector("#sv-pdf").onclick = () => {
-      const kt = box.querySelector("#sv-karne");
-      document.body.classList.add("karne-print");
-      const gizli = [];                                   // karne dışındaki her şeyi yazdırmadan gizle (boş sayfa çıkmasın)
-      for (let n = kt; n && n !== document.body; n = n.parentElement)
-        for (const k of n.parentElement.children) if (k !== n && !k.classList.contains("karne-hide")) { k.classList.add("karne-hide"); gizli.push(k); }
-      // Tek A4 sayfaya sığdır: yazdırma genişliği ≈ 194 mm (733 px), yükseklik ≈ 281 mm (1062 px); sığana dek küçült
-      const PW = 733, PH = 1040;
-      let z = 1;
-      for (; z > 0.45; z -= 0.03) {
-        kt.style.width = (PW / z) + "px"; kt.style.transform = "scale(" + z + ")";
-        if (kt.scrollHeight * z <= PH) break;
-      }
-      kt.style.height = Math.min(PH, kt.scrollHeight * z) + "px";
-      const bit = () => { document.body.classList.remove("karne-print"); gizli.forEach(k => k.classList.remove("karne-hide")); kt.style.width = kt.style.transform = kt.style.height = ""; window.removeEventListener("afterprint", bit); };
-      window.addEventListener("afterprint", bit);
-      window.print();
-      setTimeout(bit, 60000);
-    };
+    box.querySelector("#sv-pdf").onclick = () => printDoc(box.querySelector("#sv-karne"));
   };
+  // Tek A4 sayfaya sığdırarak yazdır: node dışındaki her şeyi gizler, sığana dek ölçekler
+  const printDoc = (kt, temizle) => {
+    document.body.classList.add("karne-print");
+    const gizli = [];
+    for (let n = kt; n && n !== document.body; n = n.parentElement)
+      for (const k of n.parentElement.children) if (k !== n && !k.classList.contains("karne-hide")) { k.classList.add("karne-hide"); gizli.push(k); }
+    const PW = 733, PH = 990;                              // A4 (8 mm kenar) ≈ 194 × 281 mm; güvenlik payıyla
+    let z = 1;
+    for (; z > 0.4; z -= 0.03) {
+      kt.style.width = (PW / z) + "px"; kt.style.transform = "scale(" + z + ")";
+      if (kt.scrollHeight * z <= PH) break;
+    }
+    kt.style.height = Math.min(PH, kt.scrollHeight * z) + "px";
+    let bitti = false;
+    const bit = () => { if (bitti) return; bitti = true; document.body.classList.remove("karne-print"); gizli.forEach(k => k.classList.remove("karne-hide")); kt.style.width = kt.style.transform = kt.style.height = ""; if (temizle) temizle(); window.removeEventListener("afterprint", bit); };
+    window.addEventListener("afterprint", bit);
+    window.print();
+    setTimeout(bit, 60000);
+  };
+  const gelisimRapor = () => {
+    const W = 700, Hh = 230, pl = 36, pr = 34, pt = 18, pb = 30, n = h.length;
+    const seriler = [{ ad: "Öğrenci", v: h.map(x => x.net), col: "#2F5BEA", w: 2.6 }, { ad: "Sınıf düzeyi ort.", v: h.map(x => x.seviye_ort ? x.seviye_ort.net : null), col: "#2FB5C7", w: 1.6 }, { ad: "Okul ort.", v: h.map(x => x.okul_ort ? x.okul_ort.net : null), col: "#8A94AB", w: 1.6, dash: "4 3" }];
+    const tum = seriler.flatMap(q => q.v).filter(v => v != null), hi = Math.max(10, Math.ceil(Math.max(...tum) / 10) * 10), lo = Math.min(0, Math.floor(Math.min(...tum) / 10) * 10);
+    const X = i => pl + (n > 1 ? (W - pl - pr) * i / (n - 1) : (W - pl - pr) / 2), Y = v => pt + (Hh - pt - pb) * (1 - (v - lo) / (hi - lo || 1));
+    let svg = `<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="display:block">`;
+    for (let g = 0; g <= 4; g++) { const v = lo + (hi - lo) * g / 4; svg += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#DDE2EC"/><text x="${pl - 5}" y="${Y(v) + 3}" text-anchor="end" font-size="9" fill="#667089">${fmt(v, 0)}</text>`; }
+    seriler.forEach(q => {
+      const pts = q.v.map((v, i) => v == null ? null : [X(i), Y(v)]).filter(Boolean);
+      svg += `<polyline fill="none" stroke="${q.col}" stroke-width="${q.w}" ${q.dash ? `stroke-dasharray="${q.dash}"` : ""} points="${pts.map(p => p.join(",")).join(" ")}"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${q.w > 2 ? 3.4 : 2.4}" fill="${q.w > 2 ? "#fff" : q.col}" stroke="${q.col}" stroke-width="1.6"/>`).join("");
+    });
+    h.forEach((x, i) => { svg += `<text x="${X(i)}" y="${Y(x.net) - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2A44">${fmt(x.net)}</text><text x="${X(i)}" y="${Hh - 12}" text-anchor="middle" font-size="9" fill="#667089">${esc(x.sinav_ad.length > 14 ? x.sinav_ad.slice(0, 13) + "…" : x.sinav_ad)}</text>`; });
+    svg += `</svg>`;
+    const box = document.createElement("div");
+    box.className = "pdoc card pad";
+    box.innerHTML = `<div class="khead"><div><h2>${esc(oo.ad)} ${esc(oo.soyad)} – Gelişim raporu</h2><div class="mute">Sınıf ${esc(oo.sinif)}${oo.no ? " · No " + esc(oo.no) : ""} · ${h.length} sınav · ${shortDate(first.tarih)} – ${shortDate(last.tarih)}</div></div></div>
+      <div class="dt-tiles" style="grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0"><div class="t"><span>İlk net → son net</span><b>${fmt(first.net)} → ${fmt(last.net)}</b></div><div class="t"><span>Değişim</span><b>${h.length > 1 ? sign(last.net - first.net) : "-"}</b></div><div class="t"><span>En yüksek net</span><b>${fmt(Math.max(...h.map(x => x.net)))}</b></div><div class="t"><span>Son TR-YÖS puanı (tahmini)</span><b>${last.puan != null ? fmt(last.puan) : "-"}</b></div></div>
+      <h3>Net gelişimi</h3><div style="display:flex;gap:14px;font-size:10px;margin-bottom:2px">${seriler.map(q => `<span><i style="display:inline-block;width:14px;height:0;border-top:2px ${q.dash ? "dashed" : "solid"} ${q.col};vertical-align:middle;margin-right:4px"></i>${q.ad}</span>`).join("")}</div>${svg}
+      <h3>Sınav sonuçları</h3><table><thead><tr><th>Sınav</th><th>Tarih</th><th class="num">Net</th><th class="num">D/Y/B</th><th class="num">TR-YÖS puanı</th><th class="num">Okul ort.</th><th class="num">Genel sıra</th><th class="num">Sınıf sırası</th><th class="num">Fark</th></tr></thead><tbody>${h.map((x, i) => { const f = i ? x.net - h[i - 1].net : null; return `<tr><td>${esc(x.sinav_ad)}</td><td>${shortDate(x.tarih)}</td><td class="num"><b>${fmt(x.net)}</b></td><td class="num">${x.d}/${x.y}/${x.b}</td><td class="num">${x.puan != null ? fmt(x.puan) : "-"}</td><td class="num">${x.okul_ort ? fmt(x.okul_ort.net) : "-"}</td><td class="num">${x.genel_sira}/${x.genel_n}</td><td class="num">${x.sinif_sira}/${x.sinif_n}</td><td class="num ${cls(f)}">${f == null ? "-" : sign(f)}</td></tr>`; }).join("")}</tbody></table>
+      <h3>Değerlendirme</h3>${d.degerlendirme.slice(0, 6).map(i => `<p style="margin:3px 0"><b>${esc(i.baslik)}:</b> ${esc(i.metin)}</p>`).join("")}
+      <p class="mute" style="font-size:9px;margin-top:8px">Net = doğru − yanlış/4. Sıralar ve TR-YÖS puanı (tahmini) ilgili sınava giren öğrencilere göredir; resmî (ÖSYM) sonuç değildir.</p>`;
+    document.body.appendChild(box);
+    printDoc(box, () => box.remove());
+  };
+  el.querySelector("#sv-gpdf").onclick = gelisimRapor;
+  const gt = el.querySelector("#sv-gtop"); if (gt) gt.onclick = gelisimRapor;
   drawCards(); drawDetay(cur);
   el.querySelector("#sv-cards").onclick = e => { const k = e.target.closest("[data-x]"); if (!k) return; cur = +k.dataset.x; drawCards(); drawDetay(cur); el.querySelector("#sv-detay").scrollIntoView({ behavior: "smooth", block: "start" }); };
   if (kv) {

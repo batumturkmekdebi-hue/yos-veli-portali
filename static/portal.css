@@ -6,3 +6,4 @@ body.portal{display:block;min-height:100vh;background:var(--bg)}
 .lockbox h2{margin:0}.lockbox p{margin:0;font-size:13px}.lockbox .err{color:var(--red);font-size:13px;min-height:18px}
 .pfoot{text-align:center;color:var(--mute);font-size:12px;padding:20px 16px 32px}
 .pfoot .hk{margin-top:8px}.pfoot .hk summary{cursor:pointer;color:var(--blue)}.pfoot .hk p{margin:6px 0 0;line-height:1.6}
+:root[data-theme="eokul"] .ptop .btn{background:#fff;color:#343899;border-color:#fff;font-weight:600}
