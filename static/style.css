@@ -142,3 +142,111 @@ img.kontrol{max-width:100%;border-radius:8px;border:1px solid var(--line)}
 .lockbox{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
 .lockbox img{align-self:center}.lockbox h2{margin:4px 0 0}.lockbox p{margin:0;font-size:13px}
 .lockbox .err{color:var(--red);font-size:13px;min-height:18px}
+
+/* ---- sınav karnesi (öğrenci sayfası) ---- */
+.khead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:14px}
+.kst{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface-2)}
+.kst span{display:block;font-size:11.5px;color:var(--mute)}.kst b{font-size:17px}
+.kcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kt{width:100%;border-collapse:collapse;font-size:12.5px}
+.kt th{background:var(--surface-2);text-align:center;padding:4px 6px;border:1px solid var(--line);font-weight:600}
+.kt td{text-align:center;padding:2px 6px;border:1px solid var(--line)}
+.kt tr.D td:last-child{color:var(--green);font-weight:700}.kt tr.Y td{background:var(--red-soft)}.kt tr.Y td:last-child{color:var(--red);font-weight:700}
+@media(max-width:760px){.kcols{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.karne-print *{visibility:hidden!important}
+  body.karne-print #sv-karne,body.karne-print #sv-karne *{visibility:visible!important}
+  body.karne-print #sv-karne{position:static;width:auto;margin:0;border:0;box-shadow:none;background:#fff;color:#000;padding:0}
+  body.karne-print #sv-karne .kt td,body.karne-print #sv-karne .kt th,body.karne-print #sv-karne .kst{color:#000}
+  body.karne-print #sv-karne .kcols{grid-template-columns:1fr 1fr;gap:10px}
+  body.karne-print #sv-karne{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kt{font-size:10.5px}.kt td{padding:1px 5px}
+}
+
+/* ---- e-Okul teması (e-Okul ekranındaki renkler: lacivert üst çubuk, mavi vurgu, turkuaz, açık gri zemin) ---- */
+:root[data-theme="eokul"]{
+  --ink:#2E3A52;--ink-2:#4A566E;--mute:#7C879B;--bg:#ECF0F5;--surface:#fff;--surface-2:#F4F7FB;--line:#E1E7F0;
+  --blue:#4680FF;--blue-soft:#E3ECFF;--blue-l:#8FB0FF;--pink:#2FB5C7;--green:#2EA46F;--green-soft:#E3F5EC;
+  --red:#E5534B;--red-soft:#FDE9E8;--amber:#E8A317;--amber-soft:#FFF3D6;--grey:#9AA6B8;
+  --side:#FFFFFF;--side-ink:#3D4A63;--shadow:0 1px 3px rgba(46,58,82,.08),0 6px 20px rgba(46,58,82,.06);
+  --r:6px;color-scheme:light}
+:root[data-theme="eokul"] body{padding-top:46px}
+:root[data-theme="eokul"] body::before{content:"YÖS Sınav Analiz";position:fixed;left:0;right:0;top:0;height:46px;z-index:50;display:flex;align-items:center;padding:0 22px;
+  color:#fff;font-size:14px;font-weight:500;letter-spacing:.01em;background:linear-gradient(100deg,#343899 0%,#343899 78%,#3F6BD8 90%,#74E6EE 100%)}
+:root[data-theme="eokul"] .side{top:46px;height:calc(100vh - 46px);border-right:1px solid var(--line);box-shadow:var(--shadow)}
+:root[data-theme="eokul"] .brand{color:var(--ink)}
+:root[data-theme="eokul"] .brand small,:root[data-theme="eokul"] .telif{color:var(--mute)}
+:root[data-theme="eokul"] .telif b{color:var(--ink)}
+:root[data-theme="eokul"] .nav a:hover{background:#EEF3FF}
+:root[data-theme="eokul"] .nav a.on{background:#4F86FF;color:#fff}
+:root[data-theme="eokul"] .side button.ghost,:root[data-theme="eokul"] .side a.ghost{border:1px solid var(--line)!important;color:var(--side-ink)!important;background:#fff}
+:root[data-theme="eokul"] .card{border-radius:6px}
+:root[data-theme="eokul"] .btn.primary{background:#4680FF;border-color:#4680FF;color:#fff}
+:root[data-theme="eokul"] h1{font-size:22px;color:var(--ink)}
+:root[data-theme="eokul"] .ptop{background:linear-gradient(100deg,#343899 0%,#343899 78%,#3F6BD8 90%,#74E6EE 100%);color:#fff}
+:root[data-theme="eokul"] .ptop small{color:#D5DAF5}
+@media(max-width:760px){:root[data-theme="eokul"] .side{top:0;height:auto}}
+@media print{
+  body.karne-print::before{display:none!important}
+  :root[data-theme="eokul"] body.karne-print{padding-top:0}
+  body.karne-print #sv-karne{margin:0!important}
+  body.karne-print #sv-karne .khead h2{font-size:16px!important}
+  body.karne-print #sv-karne .kst b{font-size:14px}
+  body.karne-print #sv-karne .kgrid{grid-template-columns:repeat(5,1fr);margin-bottom:8px}
+}
+@media print{
+  body.karne-print #sv-karne .kt{font-size:9.5px;line-height:1.15}
+  body.karne-print #sv-karne .kt td,body.karne-print #sv-karne .kt th{padding:1px 4px;line-height:1.15}
+  body.karne-print #sv-karne{font-size:11px}
+}
+@media print{
+  body.karne-print .karne-hide{display:none!important}
+  body.karne-print #sv-karne{position:static!important}
+}
+@media print{
+  @page{margin:9mm}
+  body.karne-print #sv-karne .kst{padding:4px 8px}
+  body.karne-print #sv-karne .khead{margin-bottom:6px}
+  body.karne-print #sv-karne .kgrid{gap:5px}
+}
+@media print{
+  body.karne-print #sv-karne .kt{font-size:9px}
+  body.karne-print #sv-karne .kt td,body.karne-print #sv-karne .kt th{padding:0 4px;line-height:1.1}
+  body.karne-print #sv-karne .kgrid{grid-template-columns:repeat(9,1fr)}
+  body.karne-print #sv-karne .kst span{font-size:9px}
+  body.karne-print #sv-karne .kst b{font-size:12px}
+}
+
+/* ---- sınav kartları ve ayrıntı paneli (öğrenci / veli raporu) ---- */
+.sv-sec{margin-bottom:14px}.sv-hd h2{margin:0;font-size:20px}.sv-hd p{margin:2px 0 12px;font-size:13px}
+.sv-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.svc{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;border-left:4px solid var(--line)}
+.svc.on{border-color:var(--blue);border-left-color:var(--blue);background:var(--blue-soft)}
+.svc-t{font-weight:700}.svc-d{font-size:12px;color:var(--mute)}
+.svc-chips{display:flex;flex-wrap:wrap;gap:5px}
+.svc .btn{align-self:flex-start;margin-top:2px}
+.dt{margin-bottom:16px}
+.dt-top{display:grid;grid-template-columns:1.1fr .8fr 1.2fr;gap:14px}
+.dt-box{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface-2)}
+.dt-box h3{margin:0 0 10px;font-size:14px}
+.dt-net{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.dt-net b{font-size:34px;color:var(--blue)}
+.dt-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dt-tiles .t{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.dt-tiles .t span{display:block;font-size:11px;color:var(--mute)}.dt-tiles .t b{font-size:18px}
+.dt-tiles .g b{color:var(--green)}.dt-tiles .r b{color:var(--red)}
+.dt-donut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.dt-leg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:12px}.dt-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.dt-puan{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.dt-puan b{font-size:26px;color:var(--blue)}.dt-puan span{font-size:12px;color:var(--mute)}
+.rk{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+.rk>div{display:flex;flex-direction:column}.rk-r{text-align:right}.rk span{font-size:11.5px}.rk b{font-size:16px}
+.kt tr.D td:first-child{border-left:3px solid var(--green)}.kt tr.Y td:first-child{border-left:3px solid var(--red)}
+@media(max-width:900px){.dt-top{grid-template-columns:1fr}}
+@media print{
+  body.karne-print .dt-box{background:#fff!important;border-color:#999!important;break-inside:avoid}
+  body.karne-print .noprint{display:none!important}
+  body.karne-print .dt-top{grid-template-columns:1.1fr .8fr 1.2fr}
+}
+
+@media print{body.karne-print #sv-karne .tw{overflow:visible!important}body.karne-print #sv-karne table{width:100%}body.karne-print #sv-karne{font-size:12px}body.karne-print .dt-box{padding:8px}}

@@ -27,7 +27,7 @@
 
   function goster(d) {
     $("#cik").hidden = false;
-    $("#alt").textContent = (d.hazirlayan || "") + "  ·  Son güncelleme: " + d.guncelleme;
+    $("#alt").textContent = (d.hazirlayan || "") + "  ·  Son güncelleme: " + d.guncelleme + "  ·  Bu bilgiler okulun yaptığı deneme sınavlarına aittir; resmî (ÖSYM) sonuç değildir ve puanlar tahminidir.";
     const v = $("#view");
     v.innerHTML = "";
     const el = document.createElement("div");

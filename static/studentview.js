@@ -14,18 +14,21 @@ function renderStudent(el, d, o) {
   el.innerHTML = `<div class="who"><div class="avatar">${esc(initials(oo.ad + " " + oo.soyad))}</div><div style="flex:1"><h1>${esc(oo.ad)} ${esc(oo.soyad)}</h1><span class="mute">Sınıf ${esc(oo.sinif)}${oo.no ? " · No " + esc(oo.no) : ""}${oo.aktif === false ? " · pasif" : ""}</span></div>
     <div class="row">${o.actions || ""}</div></div>
   ${!last ? `<div class="card empty"><h3>Henüz sınav sonucu yok</h3><p>Bir sınava girip formu okutulduğunda gelişim grafikleri burada görünür.</p></div>` : `
+  <section class="sv-sec"><div class="sv-hd"><h2>${h.length} sınav sonucu bulundu</h2><p class="mute">Ayrıntılarını görmek için bir sınav seçin.</p></div><div class="sv-cards" id="sv-cards"></div></section>
+  <div id="sv-detay"></div>
+  <div class="sv-hd" style="margin:26px 0 12px"><h2>Gelişim</h2><p class="mute">Tüm sınavların karşılaştırması</p></div>
   <div class="card hero" style="margin-bottom:16px"><div class="top">
     <div><div class="from">Nereden nereye</div><div class="big">${fmt(first.net)} <span class="mute" style="font-size:28px">→</span> ${fmt(last.net)}</div></div>
     <div><div class="from">Değişim</div><div class="big ${cls(last.net - first.net)}" style="font-size:30px">${h.length > 1 ? sign(last.net - first.net) : "-"}</div></div>
     <div><div class="from">Genel sıra</div><div class="big" style="font-size:30px">${last.genel_sira}<span class="mute" style="font-size:16px"> / ${last.genel_n}</span></div></div>
-    <div><div class="from">${esc(last.sinav_ad)}</div><div class="big" style="font-size:30px">${fmt(last.puan)}<span class="mute" style="font-size:16px"> puan</span></div></div></div>
+    <div><div class="from">${esc(last.sinav_ad)}</div><div class="big" style="font-size:30px">${fmt(last.puan)}<span class="mute" style="font-size:16px"> TR-YÖS puanı (tahmini)</span></div></div></div>
     <div id="sv-hero"></div></div>
   <div class="grid g2" style="margin-bottom:16px"><div class="card pad"><h3>Bölümlere göre net</h3><div id="sv-bol"></div></div><div class="card pad"><h3>Sıra değişimi</h3><p class="mute" style="margin:0 0 4px">Yukarısı daha iyi sıra</p><div id="sv-sira"></div></div></div>
   ${kv ? `<div class="card pad" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><div><h3>Konu analizi</h3><p class="mute" style="margin:2px 0 0">Çubuk öğrencinin başarısı, çizgi okul ortalaması. En zayıf konu en üstte.</p></div>
     <div class="seg" id="sv-seg"><button data-m="son" class="on">Son sınav</button><button data-m="tum">Tüm sınavlar</button></div></div><div id="sv-konu" style="margin-top:12px"></div></div>` : ""}
   <div class="grid g2" style="margin-bottom:16px;align-items:start"><div class="card pad"><h3>Doğru, yanlış, boş</h3><div id="sv-dyb"></div></div><div class="card pad"><h3>Değerlendirme</h3>${d.degerlendirme.map(i => `<div class="ins ${i.tip}"><span class="dot"></span><div><b>${esc(i.baslik)}</b><span>${esc(i.metin)}</span></div></div>`).join("")}</div></div>
   <div class="grid g-21" style="margin-bottom:16px"><div class="card"><div class="pad" style="padding-bottom:8px"><h3>Sınav geçmişi</h3></div><div class="tw"><table><thead><tr><th>Sınav</th><th>Tarih</th><th class="num">Net</th><th class="num">D/Y/B</th><th class="num">Okul ort.</th><th class="num">Fark</th><th class="num">Genel</th><th class="num">Düzey</th><th class="num">Sınıf</th>${o.karneBtn ? "<th></th>" : ""}</tr></thead><tbody>${h.slice().reverse().map((x, i, a) => { const prev = a[i + 1]; const f = prev ? x.net - prev.net : null; return `<tr><td style="white-space:nowrap">${o.examLink ? `<a href="#/sinav/${x.exam_id}">${esc(x.sinav_ad)}</a>` : esc(x.sinav_ad)}</td><td>${shortDate(x.tarih)}</td><td class="num"><b>${fmt(x.net)}</b></td><td class="num mute">${x.d}/${x.y}/${x.b}</td><td class="num">${x.okul_ort ? fmt(x.okul_ort.net) : "-"}</td><td class="num ${cls(f)}">${f == null ? "-" : sign(f)}</td><td class="num">${x.genel_sira}/${x.genel_n}</td><td class="num">${x.seviye_sira}/${x.seviye_n}</td><td class="num">${x.sinif_sira}/${x.sinif_n}</td>${o.karneBtn ? `<td><button class="btn sm" data-kx="${x.exam_id}">Karne</button></td>` : ""}</tr>`; }).join("")}</tbody></table></div></div>
-  <div class="card pad"><h3>Son sınav cevapları</h3><p class="mute" style="margin:0 0 10px">Her daire bir soru: <span class="up">doğru</span>, <span class="down">yanlış</span>, boş (içi boş). Soldan sağa 1-80.</p><div class="bubbles">${[...d.son_cevaplar.durum].map((c, i) => `<span class="${c}" title="Soru ${i + 1}: ${d.son_cevaplar.cevaplar[i] === "-" ? "boş" : d.son_cevaplar.cevaplar[i]}${d.son_cevaplar.anahtar ? " (anahtar " + d.son_cevaplar.anahtar[i] + ")" : ""}"></span>`).join("")}</div></div></div>`}`;
+  </div>`}`;
   if (!last) { o.onReady && o.onReady(el); return; }
   const labels = h.map(x => x.sinav_ad), tt = i => h[i].sinav_ad + " · " + shortDate(h[i].tarih);
   lineChart(el.querySelector("#sv-hero"), { labels, height: 300, nonneg: true, tipTitle: tt, title: "Net gelişimi", series: [
@@ -33,10 +36,60 @@ function renderStudent(el, d, o) {
     { name: "Sınıf düzeyi ort.", values: h.map(x => x.seviye_ort ? x.seviye_ort.net : null), color: pal.pink },
     { name: "Okul ort.", values: h.map(x => x.okul_ort ? x.okul_ort.net : null), color: pal.grey, dash: true }] });
   lineChart(el.querySelector("#sv-bol"), { labels, height: 220, nonneg: true, tipTitle: tt, valueLabels: false, series: [
-    { name: "Matematik", values: h.map(x => x.mat_net), color: pal.blue, main: true }, { name: "IQ", values: h.map(x => x.iq_net), color: pal.pink, main: true }] });
+    { name: "Temel Matematik", values: h.map(x => x.mat_net), color: pal.blue, main: true }, { name: "Sayısal Yetenek", values: h.map(x => x.iq_net), color: pal.pink, main: true }] });
   lineChart(el.querySelector("#sv-sira"), { labels, height: 220, tipTitle: tt, invert: true, min: 1, int: true, fmt: v => fmt(v, 0), valueLabels: true, series: [
     { name: "Genel sıra", values: h.map(x => x.genel_sira), color: pal.blue, main: true }, { name: "Sınıf sırası", values: h.map(x => x.sinif_sira), color: pal.green }] });
   stackChart(el.querySelector("#sv-dyb"), h.map(x => ({ label: x.sinav_ad.length > 10 ? x.sinav_ad.slice(0, 9) + "…" : x.sinav_ad, d: x.d, y: x.y, b: x.b })));
+  const cevOf = id => (d.sinav_cevaplari || []).find(c => c.exam_id === id);
+  let cur = last.exam_id;
+  const durumRenk = { D: "var(--green)", Y: "var(--red)", B: "var(--grey)" };
+  const drawCards = () => {
+    el.querySelector("#sv-cards").innerHTML = h.slice().reverse().map(x => `<div class="svc${x.exam_id === cur ? " on" : ""}" data-x="${x.exam_id}">
+      <div class="svc-t">${esc(x.sinav_ad)}</div><div class="svc-d">${shortDate(x.tarih)}</div>
+      <div class="svc-chips"><span class="chip g">Doğru ${x.d}</span><span class="chip r">Yanlış ${x.y}</span><span class="chip n">Net ${fmt(x.net)}</span></div>
+      <button class="btn sm${x.exam_id === cur ? " primary" : ""}" type="button">${x.exam_id === cur ? "Görüntüleniyor" : "İncele"}</button></div>`).join("");
+  };
+  const donut = (dd, yy, bb) => {
+    const t = dd + yy + bb || 1, R = 52, C = 2 * Math.PI * R; let off = 0;
+    const seg = (v, col) => { const len = v / t * C; const e = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"></circle>`; off += len; return e; };
+    return `<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="Doğru ${dd}, yanlış ${yy}, boş ${bb}">${seg(dd, "var(--green)")}${seg(yy, "var(--red)")}${seg(bb, "var(--grey)")}<text x="70" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${dd + yy + bb}</text><text x="70" y="84" text-anchor="middle" font-size="11" fill="var(--mute)">soru</text></svg>`;
+  };
+  const drawDetay = id => {
+    const c = cevOf(id), x = h.find(q => q.exam_id === id), box = el.querySelector("#sv-detay");
+    if (!x) { box.innerHTML = ""; return; }
+    const okul = x.okul_ort, sev = x.seviye_ort;
+    const rk = (ad, sira, n, ort, ortAd) => `<div class="rk"><div><span class="mute">${ad}</span><b>${sira != null ? sira + " <small class='mute'>/ " + n + "</small>" : "-"}</b></div><div class="rk-r"><span class="mute">${ortAd}</span><b>${ort != null ? fmt(ort) : "-"}</b></div></div>`;
+    const test = (ad, dd, yy, bb, net, okNet) => `<tr><td><b>${ad}</b></td><td class="num">40</td><td class="num up">${dd}</td><td class="num down">${yy}</td><td class="num">${bb}</td><td class="num"><b>${fmt(net)}</b></td><td class="num mute">${okNet == null ? "-" : fmt(okNet)}</td></tr>`;
+    const kons = (d.sinav_konulari && d.sinav_konulari[String(id)]) || [];
+    const part = (a, b2, ad) => !c ? "" : `<table class="kt"><thead><tr><th colspan="5">${ad}</th></tr><tr><th>Soru</th><th>Cevabınız</th><th>Doğru</th><th></th><th>Okul %</th></tr></thead><tbody>${Array.from({ length: b2 - a }, (_, k) => { const q = a + k, cv = c.cevaplar[q], an = c.anahtar[q], st = c.durum[q]; return `<tr class="${st}"><td title="${esc(c.konu && c.konu[q] || "")}">${q + 1}</td><td>${cv === "-" || cv === "" ? "–" : cv === "*" ? "çoklu" : cv}</td><td>${an === "X" ? "iptal" : an}</td><td>${an === "X" || st === "D" ? "✓" : st === "Y" ? "✗" : ""}</td><td class="mute">${c.okul_oran ? "%" + c.okul_oran[q] : ""}</td></tr>`; }).join("")}</tbody></table>`;
+    box.innerHTML = `<div class="card pad dt" id="sv-karne">
+      <div class="khead"><div><h2 style="font-size:20px">${esc(x.sinav_ad)}</h2><div class="mute">${shortDate(x.tarih)} · ${esc(oo.ad)} ${esc(oo.soyad)} · Sınıf ${esc(oo.sinif)}${oo.no ? " · No " + esc(oo.no) : ""}</div></div>
+        <button class="btn primary noprint" type="button" id="sv-pdf">Bu sınavın karnesini PDF olarak kaydet / yazdır</button></div>
+      <div class="dt-top">
+        <div class="dt-box"><h3>Genel sonuç</h3><div class="dt-net"><span>Net</span><b>${fmt(x.net)}</b></div>
+          <div class="dt-tiles"><div class="t g"><span>Doğru</span><b>${x.d}</b></div><div class="t r"><span>Yanlış</span><b>${x.y}</b></div><div class="t n"><span>Boş</span><b>${x.b}</b></div><div class="t"><span>Soru</span><b>${x.d + x.y + x.b}</b></div></div></div>
+        <div class="dt-box dt-donut">${donut(x.d, x.y, x.b)}<div class="dt-leg"><span><i style="background:var(--green)"></i>Doğru ${x.d}</span><span><i style="background:var(--red)"></i>Yanlış ${x.y}</span><span><i style="background:var(--grey)"></i>Boş ${x.b}</span></div></div>
+        <div class="dt-box"><h3>Puan ve sıralamanız</h3><div class="dt-puan"><span>TR-YÖS puanı (tahmini)</span><b>${x.puan != null ? fmt(x.puan) : "-"}</b></div>
+          ${rk("Okulda", x.genel_sira, x.genel_n, okul && okul.puan, "okul ort. puan")}${rk("Sınıf düzeyinde", x.seviye_sira, x.seviye_n, sev && sev.net, "düzey ort. net")}${rk("Sınıfta", x.sinif_sira, x.sinif_n, null, "")}</div></div>
+      <h3 style="margin:18px 0 8px">Testlere göre</h3>
+      <div class="tw"><table><thead><tr><th>Test</th><th class="num">Soru</th><th class="num">Doğru</th><th class="num">Yanlış</th><th class="num">Boş</th><th class="num">Net</th><th class="num">Okul ort. net</th></tr></thead><tbody>
+        ${test("Temel Matematik", x.mat_d, x.mat_y, x.mat_b, x.mat_net, okul && okul.mat)}${test("Sayısal Yetenek", x.iq_d, x.iq_y, x.iq_b, x.iq_net, okul && okul.iq)}</tbody></table></div>
+      ${kons.length ? `<h3 style="margin:18px 0 8px">Konulara göre (en zayıf üstte)</h3><div class="tw"><table><thead><tr><th>Konu</th><th>Sorular</th><th class="num">D</th><th class="num">Y</th><th class="num">B</th><th class="num">Başarı</th><th class="num">Okul</th></tr></thead><tbody>${kons.map(t => `<tr><td><b>${esc(t.konu)}</b></td><td class="mute">${(t.sorular || []).join(", ")}</td><td class="num up">${t.d}</td><td class="num down">${t.y}</td><td class="num">${t.b}</td><td class="num"><b>%${fmt(t.yuzde, 0)}</b></td><td class="num mute">${t.okul_yuzde == null ? "-" : "%" + fmt(t.okul_yuzde, 0)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      ${c ? `<h3 style="margin:18px 0 8px">Cevap anahtarı ve cevaplarınız</h3><div class="kcols">${part(0, 40, "Temel Matematik (1-40)")}${part(40, 80, "Sayısal Yetenek (41-80)")}</div>` : ""}
+      <p class="mute" style="font-size:11.5px;margin:10px 0 0">Net = doğru − yanlış/4. Bir soruda birden çok şık işaretlenirse yanlış sayılır; iptal edilen sorular herkese doğru sayılır. TR-YÖS puanı bu sınava giren öğrencilere göre hesaplanan bir tahmindir; resmî (ÖSYM) sonuç değildir.</p></div>`;
+    box.querySelector("#sv-pdf").onclick = () => {
+      document.body.classList.add("karne-print");
+      const gizli = [];                                   // karne dışındaki her şeyi yazdırmadan gizle (boş sayfa çıkmasın)
+      for (let n = box.querySelector("#sv-karne"); n && n !== document.body; n = n.parentElement)
+        for (const k of n.parentElement.children) if (k !== n && !k.classList.contains("karne-hide")) { k.classList.add("karne-hide"); gizli.push(k); }
+      const bit = () => { document.body.classList.remove("karne-print"); gizli.forEach(k => k.classList.remove("karne-hide")); window.removeEventListener("afterprint", bit); };
+      window.addEventListener("afterprint", bit);
+      window.print();
+      setTimeout(bit, 4000);
+    };
+  };
+  drawCards(); drawDetay(cur);
+  el.querySelector("#sv-cards").onclick = e => { const k = e.target.closest("[data-x]"); if (!k) return; cur = +k.dataset.x; drawCards(); drawDetay(cur); el.querySelector("#sv-detay").scrollIntoView({ behavior: "smooth", block: "start" }); };
   if (kv) {
     const draw = m => {
       const rows = d.konu[m];
